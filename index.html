@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://kari369.github.io/img/profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Source+Sans+3:wght@400;600&family=Dancing+Script:wght@700&display=swap">
 <style>
 /* Layout: a quiet editorial column on cream; burgundy carries headings, links and dates; rose only for hairlines */
 :root {
@@ -70,7 +70,7 @@ section + section { border-top: 1px solid color-mix(in srgb, var(--rose) 40%, tr
 .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.12; }
 
 /* Hero */
-.hero { padding-block: 72px 88px; }
+.hero { padding-block: 72px 88px; overflow: hidden; }
 .hero .inner { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
 .hero .question { font: 400 clamp(1.75rem, 3.6vw, 2.6rem)/1.22 var(--font-display); color: var(--burgundy); letter-spacing: -0.01em; }
 .hero .question em { font-style: italic; }
@@ -159,14 +159,74 @@ dl.facts dd { margin: 0; }
 footer { background: var(--burgundy); color: var(--cream); }
 footer .inner { padding-block: 22px; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
+/* Hero portrait: the cut-out breaks out of the arch */
+.hero .inner { align-items: start; }
+.pop { position: relative; justify-self: end; align-self: start; margin: 8px 0 0; width: min(100%, 450px); aspect-ratio: 607 / 740; isolation: isolate; }
+.pop .arch { position: absolute; inset: 20% 0 0; background: var(--burgundy); border-radius: 50% 50% 34px 34px / 44% 44% 34px 34px; z-index: -1; }
+.pop .blob { position: absolute; border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%; z-index: -2; }
+.pop .blob.one { width: 78%; height: 62%; right: -9%; top: 9%; background: var(--rose); transform: rotate(18deg); }
+.pop .blob.two { width: 52%; height: 40%; left: -11%; bottom: 8%; background: var(--cream-deep); transform: rotate(-24deg); }
+.pop img { position: absolute; left: 0; bottom: 0; width: 100%; border-radius: 0 0 34px 34px; filter: drop-shadow(0 14px 18px rgba(30, 8, 14, 0.35)); transition: transform 0.35s ease; transform-origin: 50% 100%; }
+.pop:hover img { transform: scale(1.03); }
+.pop .tag { position: absolute; z-index: 1; background: var(--white); color: var(--burgundy); font: 600 13px/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 14px; border-radius: 999px; box-shadow: 0 8px 20px rgba(30, 8, 14, 0.18); }
+.pop .tag.a { left: -4%; top: 34%; transform: rotate(-7deg); }
+.pop .tag.b { right: -3%; bottom: 9%; transform: rotate(5deg); }
+
+/* Grouped work */
+.group { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin: 56px 0 18px; }
+.group:first-of-type { margin-top: 0; }
+.group h3 { font-size: 1.6rem; }
+.group p { color: var(--muted); font-size: 15px; }
+.projects.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.status.progress::before { background: transparent; border: 2px solid var(--burgundy); border-right-color: transparent; }
+
+/* Highlights */
+.stubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.stubs li.wide { grid-column: span 2; }
+.stubs li.has-photo.has-photo { transform: none; }
+.stubs li.has-photo.has-photo:hover { transform: translateY(-4px); }
+.stubs .photo { margin: -8px -6px 4px; display: grid; gap: 8px; }
+.stubs .photo.duo { grid-template-columns: 1.93fr 1fr; }
+.stubs .photo img { width: 100%; border-radius: 4px; background: var(--cream-deep); }
+.stubs li { background: var(--white); border-radius: 18px; padding: 22px 20px 24px; display: grid; gap: 10px; align-content: start; border-bottom: 6px solid var(--burgundy); transition: transform 0.25s ease; }
+.stubs li:nth-child(odd) { transform: rotate(-1.2deg); }
+.stubs li:nth-child(even) { transform: rotate(1.2deg); }
+.stubs li:hover { transform: rotate(0) translateY(-4px); }
+.stubs .when { font: italic 400 1.5rem/1.1 var(--font-display); color: var(--rose); }
+.stubs h3 { font-size: 1.15rem; line-height: 1.25; }
+.stubs p { font-size: 15px; }
+
+/* Background */
+.about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.about > div { display: grid; gap: 14px; align-content: start; min-width: 0; padding-top: 20px; border-top: 2px solid var(--burgundy); }
+.about h3 { font-size: 1.25rem; }
+.about p { font-size: 15.5px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { font-size: 14px; padding: 5px 11px; border: 1px solid var(--rose); border-radius: 999px; background: var(--white); }
+
+/* Writing columns */
+.writing-cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); }
+.writing-cols h3 { font-size: 1.35rem; margin-bottom: 16px; }
+.writing-cols .writing-list li { grid-template-columns: 7rem minmax(0, 1fr); }
+.writing-cols .personal li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+
+/* Hidden signature cursor */
+.sig { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; font: 700 34px/1 "Dancing Script", cursive; color: var(--burgundy); text-shadow: 0 0 6px var(--cream), 0 0 6px var(--cream); opacity: 0; transition: opacity 0.4s ease; }
+.sig.on { opacity: 1; }
+html.signing, html.signing * { cursor: none !important; }
+
 @media (max-width: 900px) {
+  .stubs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about, .writing-cols { grid-template-columns: minmax(0, 1fr); }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .track { grid-auto-columns: calc((100% - 28px) / 2); }
 }
 @media (max-width: 720px) {
   section { padding-block: 64px; }
   .hero .inner, .why .inner, .feature, .contact .inner { grid-template-columns: minmax(0, 1fr); }
-  .portrait { justify-self: start; width: min(100%, 300px); grid-row: 1; }
+  .pop { justify-self: center; width: min(86%, 330px); grid-row: 1; margin: 0; }
+  .projects.two, .stubs { grid-template-columns: minmax(0, 1fr); }
+  .stubs li.wide { grid-column: auto; }
   .projects { grid-template-columns: minmax(0, 1fr); }
   .track { grid-auto-columns: 86%; gap: 20px; }
   .writing-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -185,6 +245,7 @@ footer .inner { padding-block: 22px; font-size: 14px; display: flex; justify-con
         <li><a href="#why">Why</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#journey">Journey</a></li>
+        <li><a href="#highlights">Highlights</a></li>
         <li><a href="#writing">Writing</a></li>
         <li><a href="#connect">Connect</a></li>
       </ul>
@@ -197,7 +258,7 @@ footer .inner { padding-block: 22px; font-size: 14px; display: flex; justify-con
   <section class="hero" aria-label="Introduction">
     <div class="inner">
       <div class="copy">
-        <p class="eyebrow">Karinate D. Ebimo · Lagos, Nigeria</p>
+        <p class="eyebrow">Student researcher · Human–machine systems · Lagos</p>
         <h1 class="question">In areas too vast or physically impossible for humans to reach, how can robots serve as extensions of human perception, <em>not through the simple execution of commands, but through synchronized intent</em> weighted against other factors?</h1>
         <p class="intro">I'm a student at The Knowledge Society, on a gap year developing my theoretical framework, <strong>Human–Machine Intent Synchronization (HMIS)</strong>, while building the technical foundations needed to explore it.</p>
         <p class="intro">I spent most of the past year researching and planning HMIS in notebooks, without a computer of my own. Most of the technical work on this page was built after I got my first laptop in August 2026.</p>
@@ -205,12 +266,18 @@ footer .inner { padding-block: 22px; font-size: 14px; display: flex; justify-con
           <a href="https://medium.com/@t.e.kari369" target="_blank" rel="noopener">Medium</a>
           <a href="https://www.linkedin.com/in/karinateebimo" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/Kari369" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://substack.com/@tekari" target="_blank" rel="noopener">Substack</a>
           <a href="https://x.com/E_Kari369" target="_blank" rel="noopener">X</a>
           <a href="mailto:t.e.kari369@gmail.com">Email</a>
         </p>
       </div>
-      <figure class="portrait">
-        <img src="img/profile.jpg" alt="Portrait of Karinate Ebimo, wearing glasses, against a plain wall." width="600" height="932">
+      <figure class="pop">
+        <span class="blob one" aria-hidden="true"></span>
+        <span class="blob two" aria-hidden="true"></span>
+        <span class="arch" aria-hidden="true"></span>
+        <img src="img/kari-cutout.png" alt="Karinate Ebimo, wearing glasses and a red top." width="607" height="698">
+        <span class="tag a" aria-hidden="true">Robotics</span>
+        <span class="tag b" aria-hidden="true">Hi, I'm Kari</span>
       </figure>
     </div>
   </section>
@@ -236,106 +303,132 @@ footer .inner { padding-block: 22px; font-size: 14px; display: flex; justify-con
         <h2 id="work-title">Selected work</h2>
       </div>
 
+      <div class="group">
+        <h3>HMIS experiments</h3>
+        <p>Built from my own framework.</p>
+      </div>
+
+      <article class="feature" aria-labelledby="p-emg">
+        <div class="detail">
+          <span class="status progress">In progress · Muscle signals</span>
+          <h3 id="p-emg">HMIS-EMG</h3>
+          <p class="q">Can a robot use my muscle signals to tell a deliberate input from an accidental movement?</p>
+        </div>
+        <div class="detail">
+          <p>A potential approach to the <strong>Midas touch problem</strong>, a persistent problem in human–robot interaction: unintended actions, like gripping a rail to keep my balance, can be mistaken for real inputs. In dangerous environments, that mistake could put a mission at risk.</p>
+          <p>Sensors on my forearm read live muscle signals and send them to a simulated robot in a difficult environment. HMIS checks whether I actually meant it: if yes, the robot acts; if it isn't sure, it asks; if it was an accident, it ignores it.</p>
+        </div>
+      </article>
+
       <article class="feature" aria-labelledby="p-pilot">
         <div class="detail">
-          <span class="status">Completed · Simulation</span>
+          <span class="status">Completed · Simulation · Nov 2026</span>
           <h3 id="p-pilot">HMIS Experiment 1: Pilot A</h3>
           <figure class="pilot-shot">
             <img src="img/pilot-a.jpg" alt="Webots quarry scene: an operator turns away and wipes dust from their face beside the K-11 rover." width="1200" height="978">
-            <figcaption>The incidental case: wiping dust off the face, which crosses the halt gesture's path.</figcaption>
+            <figcaption>Wiping dust off the face crosses the halt gesture's path.</figcaption>
           </figure>
         </div>
         <div class="detail">
-          <p class="q">Can HMIS tell deliberate, incidental and ambiguous operator input apart, using only observable signals?</p>
-          <p>The first experiment built from my framework. A simulated rover receives a stream of operator signals (hand position, muscle activation, facing) and has to decide whether a movement was meant as a command, was accidental, or is unclear and needs a question back. The true answer is hidden from the system until after it decides.</p>
+          <p class="q">Can HMIS tell deliberate, incidental and ambiguous operator input apart?</p>
+          <p>A simulated rover reads hand position, muscle activation and facing, then decides: was that an input, an accident, or should it ask?</p>
           <dl class="facts">
-            <div><dt>My part</dt><dd>Designed the experiment: the definitions of deliberate, incidental and ambiguous input, the scenarios, the confidence bands and the rules for changing them. Developed with guidance from my technical mentor.</dd></div>
-            <div><dt>Result</dt><dd>30 trials. The clear command and the half-finished halt were classified correctly 10/10. The accidental face-wipe was read as "uncertain" 10/10, so the robot asked instead of carrying on. I traced why: the score added up shape alone, with no sign the movement was meant for the robot. A proposed fix is recorded but not adopted until it is tested on new cases.</dd></div>
-            <div><dt>How it was made</dt><dd>Webots and Python. The code was written with AI assistance from my design; every rule change is logged with the evidence behind it.</dd></div>
+            <div><dt>My part</dt><dd>Designed the experiment, with guidance from my technical mentor.</dd></div>
+            <div><dt>Result</dt><dd>30 trials. The clear input and the half-finished halt: correct 10/10. The accidental face-wipe: "uncertain" 10/10, so the robot asked. I traced why and logged a fix to test on new cases.</dd></div>
+            <div><dt>How it was made</dt><dd>Webots and Python, with AI-written code from my design.</dd></div>
           </dl>
           <p class="links"><a href="https://github.com/Kari369/hmis-pilot-a" target="_blank" rel="noopener">Code, logs and results</a></p>
         </div>
       </article>
 
-      <article class="feature" aria-labelledby="p-subt">
-        <div class="detail">
-          <span class="status">Completed · Simulation</span>
-          <h3 id="p-subt">SubT Explorer: supervised underground exploration</h3>
-          <figure class="pilot-shot wide">
-            <img src="img/subt-mine.jpg" alt="Aerial view of a simulated underground mine: a maze of tunnels, 666 square metres in all, with 8 hidden objects." width="800" height="450">
-            <figcaption>The simulated mine: 666 m² of tunnel with 8 hidden objects, modelled on the DARPA Subterranean Challenge.</figcaption>
-          </figure>
-        </div>
-        <div class="detail">
-          <p class="q">When the radio link drops underground, what should a robot do on its own, and what is a human supervisor still good for?</p>
-          <p>A one-week recreation of the Subterranean Challenge mission loop in Webots. A ground robot enters an unknown mine, maps it with lidar, chooses where to explore, finds survivors and hazards, and reports them to a base station over a radio link that fades in rock. A human operator sees a console that shows only what the link delivered, and can click the map to send the robot somewhere.</p>
+      <div class="projects two">
+        <article class="project" aria-labelledby="p-hmis">
+          <img class="shot diagram" src="img/hmis-architecture.jpg" alt="HMIS system behavior diagram: the human as intent source, linked through two armbands, an app and a central intelligence layer to a field robot and its environment." width="620" height="440">
+          <span class="status theory">Theoretical framework</span>
+          <h3 id="p-hmis">Human–Machine Intent Synchronization</h3>
+          <p>How can a machine synchronize with what its operator is trying to achieve? The framework the experiments test, one piece at a time.</p>
+          <p class="links">
+            <a href="research.html">Research and abstracts</a>
+            <a href="https://medium.com/@t.e.kari369/why-current-field-robotics-need-intent-synchronization-1b0c3b833eef" target="_blank" rel="noopener">Companion article</a>
+          </p>
+        </article>
+
+        <article class="project" aria-labelledby="p-console">
+          <img class="shot" src="img/console-overview.jpg" alt="HMIS overview page: capture, synchronize and act, with a Launch mission console button." width="1200" height="628">
+          <span class="status early">Early prototype · Browser · Jul 2026</span>
+          <h3 id="p-console">HMIS mission console</h3>
+          <p>Built for The Knowledge Society's Prompt-to-Product Challenge. Type an intent; the engine checks simulated field conditions, then acts, asks or flags a hazard. Typed input only, built with a free Claude model.</p>
+          <p class="links"><a href="https://kari369.github.io/hmis-prototype/hmis-product-prototype.html" target="_blank" rel="noopener">Try the console</a></p>
+        </article>
+      </div>
+
+      <div class="group">
+        <h3>Research-based builds</h3>
+        <p>Adapted from other people's work, to learn by rebuilding it.</p>
+      </div>
+
+      <div class="projects two">
+        <article class="project" aria-labelledby="p-subt">
+          <img class="shot" src="img/subt-mine.jpg" alt="Aerial view of a simulated underground mine: a maze of tunnels with 8 hidden objects." width="800" height="450">
+          <span class="status">Completed · 14 Nov 2026</span>
+          <h3 id="p-subt">SubT Explorer</h3>
+          <p>Based on the DARPA Subterranean Challenge: a robot maps a mine while its radio link drops.</p>
           <dl class="facts">
-            <div><dt>Why it matters to HMIS</dt><dd>It is groundwork for my framework: a test of how a human's intent and a robot's own judgment share control when they cannot always talk.</dd></div>
-            <div><dt>What I did</dt><dd>Replicated the SubT mission loop in simulation, ran 12 logged trials across four setups (manual driving, two autonomous variants, and supervised autonomy) on a 10-minute clock, and scored them with SubT's 5 m rule.</dd></div>
-            <div><dt>Result</dt><dd>Manual driving stalled at the edge of radio range: about 48% of the mine mapped, 2 of 8 objects. Autonomy mapped about 92% and found 7 of 8, but missed the same object in every run. Supervised autonomy was the only setup to find all 8 objects, in 2 of its 3 runs (7 in the other), at the cost of more time and about 4 operator interventions per run.</dd></div>
-            <div><dt>What it showed</dt><dd>The robot was most useful when it could act on my intent while out of contact. I was most useful when I told it something it had no way of knowing.</dd></div>
-            <div><dt>Limits</dt><dd>Three trials per setup is a small sample, and one supervised run still missed an object. The robot's position comes from the simulator rather than SLAM, mapping is 2D, and the radio is a simple model.</dd></div>
+            <div><dt>Result</dt><dd>12 trials. Only supervised autonomy found all 8 objects (in 2 of its 3 runs).</dd></div>
           </dl>
           <p class="links">
             <a href="https://github.com/Kari369/subt-explorer" target="_blank" rel="noopener">Code</a>
             <a href="https://medium.com/@t.e.kari369/how-i-replicated-subt-style-supervised-underground-exploration-49b94ae9c322" target="_blank" rel="noopener">Write-up</a>
             <a href="https://www.loom.com/share/0c94c9640c174ad699c7a72a9d526442" target="_blank" rel="noopener">7-min video</a>
           </p>
-        </div>
-      </article>
+        </article>
 
-      <div class="projects">
         <article class="project" aria-labelledby="p-blend">
           <img class="shot" src="img/policy-blending.jpg" alt="Webots scene: a Clearpath Moose rover on rough terrain facing three coloured goal posts, with grey obstacles between." width="1400" height="589">
-          <span class="status">Completed · Simulation</span>
+          <span class="status">Completed · 1 Nov 2026</span>
           <h3 id="p-blend">Policy-blending shared control</h3>
-          <p>Can a robot infer which goal its driver is heading for and help, without taking over? A simplified adaptation of Dragan &amp; Srinivasa's policy-blending formalism (2013).</p>
+          <p>Based on Dragan &amp; Srinivasa (2013): the robot guesses the driver's goal and helps without taking over.</p>
           <dl class="facts">
-            <div><dt>What I did</dt><dd>Built a C controller for a simulated Clearpath Moose and ran 15 logged trials under a 0.4 s command delay.</dd></div>
-            <div><dt>Result</dt><dd>Median 7.65 s with assistance vs 10.27 s manual. Constant assistance with no goal inference was slightly faster still: knowing the goal and helping well are separate problems.</dd></div>
+            <div><dt>Result</dt><dd>15 trials with a 0.4 s delay. Median 7.65 s assisted vs 10.27 s manual. Constant assistance was slightly faster still.</dd></div>
           </dl>
           <p class="links">
-            <a href="https://medium.com/@t.e.kari369/how-i-implemented-policy-blending-for-shared-control-in-a-webots-simulation-285b211ce624" target="_blank" rel="noopener">Write-up</a>
             <a href="https://github.com/Kari369/webots-policy-blending" target="_blank" rel="noopener">Code</a>
+            <a href="https://medium.com/@t.e.kari369/how-i-implemented-policy-blending-for-shared-control-in-a-webots-simulation-285b211ce624" target="_blank" rel="noopener">Write-up</a>
             <a href="https://www.loom.com/share/e8ebc5d2c833434bb13cc664e3a335ef" target="_blank" rel="noopener">3-min video</a>
           </p>
         </article>
+      </div>
 
-        <article class="project" aria-labelledby="p-console">
-          <img class="shot" src="img/console.jpg" alt="HMIS mission console showing 'Hold, confirmation required', the interpreted operator intent and a 76% synchronization score." width="422" height="280">
-          <span class="status early">Early prototype · Browser</span>
-          <h3 id="p-console">HMIS mission console</h3>
-          <p>A browser demo of the core loop: an operator types an intent, the engine checks it against simulated field conditions, then executes, holds for confirmation, or flags a hazard.</p>
-          <dl class="facts">
-            <div><dt>How it was made</dt><dd>Built with a free Claude model for The Knowledge Society's Prompt-to-Product challenge. The engine is deterministic and narrow: typed input only, no real sensors.</dd></div>
-          </dl>
-          <p class="links"><a href="https://kari369.github.io/hmis-prototype/hmis-product-prototype.html" target="_blank" rel="noopener">Try the console</a></p>
-        </article>
+      <div class="group">
+        <h3>Built for competitions</h3>
+        <p>Made with a team, to a brief and a deadline.</p>
+      </div>
 
-        <article class="project" aria-labelledby="p-hmis">
-          <img class="shot diagram" src="img/hmis-architecture.jpg" alt="HMIS system behavior diagram: the human as intent source, linked through two armbands, an app and a central intelligence layer to a field robot and its environment." width="620" height="440">
-          <span class="status theory">Theoretical framework</span>
-          <h3 id="p-hmis">Human–Machine Intent Synchronization</h3>
-          <p>An independent investigation into how a machine can synchronize with what its operator is trying to achieve, instead of relying only on explicit commands. It is a theoretical framework, not a built system; the experiments above test it one piece at a time.</p>
+      <div class="projects two">
+        <article class="project" aria-labelledby="p-shutdown">
+          <img class="shot" src="img/after-the-shutdown.jpg" alt="After the Shutdown welcome screen: Scoop, a small reporter in a press hat, asks 'Who are you?' above a ticker of overdue promises." width="1200" height="770">
+          <span class="status">Completed · Blindspot Hackathon · 12–13 Dec 2026</span>
+          <h3 id="p-shutdown">After the Shutdown</h3>
+          <p>Officials make promises while a story is in the news. After the headlines, who checks? A web app that helps journalists find neglected promises and turn them into their next story.</p>
           <dl class="facts">
-            <div><dt>Questions it asks</dt><dd>What is the human trying to achieve? How should the machine handle uncertainty before it acts? How does synchronization continue as a loop of capture, act and observe? Where would it matter: mining, disaster response and infrastructure work.</dd></div>
-            <div><dt>Written so far</dt><dd>Two technical abstracts: one on intent synchronization for field deployment, one on machine behavior under uncertainty. Both are working documents, not validated results.</dd></div>
+            <div><dt>What it does</dt><dd>Scoop, a small reporter, personalises the app; each story comes with sources, interview questions and a case file to share. The public can vote on which story gets followed up.</dd></div>
+            <div><dt>Built with</dt><dd>My team of three, in one weekend. Starts with nine real stories from nine countries.</dd></div>
           </dl>
           <p class="links">
-            <a href="research.html">Research and abstracts</a>
-            <a href="https://medium.com/@t.e.kari369/why-current-field-robotics-need-intent-synchronization-1b0c3b833eef" target="_blank" rel="noopener">Companion article</a>
+            <a href="https://github.com/Kari369/after-the-shutdown" target="_blank" rel="noopener">Code</a>
+            <a href="https://kari369.github.io/after-the-shutdown/" target="_blank" rel="noopener">Try the app</a>
           </p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="journey" id="journey" aria-labelledby="journey-title">
+<section class="journey" id="journey" aria-labelledby="journey-title">
     <div class="inner">
       <div class="head-row">
         <div class="section-head">
           <p class="eyebrow">My journey</p>
-          <h2 id="journey-title">From a robot sketch to one testable question</h2>
+          <h2 id="journey-title">From a robot sketch to real tests</h2>
         </div>
         <div class="controls">
           <button type="button" id="prev" aria-controls="track" aria-label="Previous milestones">← Earlier</button>
@@ -424,8 +517,78 @@ footer .inner { padding-block: 22px; font-size: 14px; display: flex; justify-con
           <h3>SubT Explorer published</h3>
           <p>Recreated a SubT-style mine mission in Webots and compared manual, autonomous and supervised exploration over 12 trials. Code, write-up and a 7-minute video are public.</p>
         </li>
+        <li>
+          <time>Nov 2026</time>
+          <h3>Started HMIS-EMG</h3>
+          <p>Moved towards real muscle signals: an sEMG input pipeline in ROS 2.</p>
+        </li>
+        <li>
+          <time>2 Dec 2026</time>
+          <h3>First newsletter</h3>
+          <p>Began writing personally on Substack, starting with what November taught me.</p>
+        </li>
+        <li>
+          <time>12 Dec 2026</time>
+          <h3>TKS Demo Day</h3>
+          <p>Presented my work in a short online talk.</p>
+        </li>
+        <li>
+          <time>12–13 Dec 2026</time>
+          <h3>First hackathon</h3>
+          <p>Blindspot: our team of three built After the Shutdown, a web app that follows up on officials' promises.</p>
+        </li>
       </ol>
       <p class="legend">"Approximate date" marks dates reconstructed from memory rather than from a dated record.</p>
+    </div>
+  </section>
+
+  <section id="highlights" aria-labelledby="hl-title">
+    <div class="inner">
+      <div class="section-head">
+        <p class="eyebrow">Competitions, features and events</p>
+        <h2 id="hl-title">Out in the world</h2>
+      </div>
+      <ul class="stubs">
+        <li><span class="when">Dec 2026</span><h3>Blindspot Hackathon</h3><p>My first. Team of three, one working app.</p><p class="links"><a href="#p-shutdown">See the project</a></p></li>
+        <li><span class="when">Dec 2026</span><h3>TKS Demo Day</h3><p>Told the story of my research to a live online audience.</p></li>
+        <li class="wide has-photo">
+          <div class="photo duo">
+            <img src="img/moonshot-venue.jpg" alt="The Moonshot 2026 venue lit up in purple at night." width="1060" height="733" loading="lazy">
+            <img src="img/moonshot-talk.jpg" alt="Kari, on the right, in conversation at Moonshot 2026. The other person's face is blurred." width="810" height="1080" loading="lazy">
+          </div>
+          <span class="when">Oct 2026</span><h3>Moonshot 2026</h3><p>Attended the conference and spoke with people working in tech.</p>
+        </li>
+        <li><span class="when">2024–25</span><h3>Fidelity Bank Read2Lead</h3><p>Top 30 finalist in a national writing competition for secondary school students.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="background" aria-labelledby="bg-title">
+    <div class="inner">
+      <div class="section-head">
+        <p class="eyebrow">Background</p>
+        <h2 id="bg-title">What I work with</h2>
+      </div>
+      <div class="about">
+        <div>
+          <h3>Focus</h3>
+          <p><strong>Intent recognition:</strong> capturing intent live, weighing it against conditions, and learning from feedback.</p>
+          <p><strong>Human–robot interaction:</strong> shared and supervised autonomy for field teams.</p>
+          <p><strong>Field and autonomous systems:</strong> exploring, mapping and deciding where people can't go.</p>
+          <p><strong>Sensor and systems engineering:</strong> sensing, decisions and operator feedback in one mission loop.</p>
+        </div>
+        <div>
+          <h3>Toolkit</h3>
+          <ul class="chips">
+            <li>Python</li><li>C</li><li>Webots</li><li>ROS 2</li><li>Gazebo</li><li>Electronics</li><li>Git / GitHub</li><li>Lidar mapping</li><li>Frontier exploration</li><li>Path planning</li><li>Shared control</li><li>Experiment design</li><li>Technical writing</li><li>Web development</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <p><strong>The Knowledge Society (TKS)</strong><br>Innovator, robotics · Aug 2026 to present</p>
+          <p><strong>Richfield School, Lagos</strong><br>Completed early, Jul 2025<br>WASSCE: A grades in Mathematics, Further Mathematics and Physics</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -435,36 +598,60 @@ footer .inner { padding-block: 22px; font-size: 14px; display: flex; justify-con
         <p class="eyebrow">Writing</p>
         <h2 id="writing-title">Thinking in public</h2>
       </div>
-      <ol class="writing-list" reversed>
-        <li>
-          <time datetime="2026-11-01">1 Nov 2026</time>
-          <div>
-            <a href="https://medium.com/@t.e.kari369/how-i-implemented-policy-blending-for-shared-control-in-a-webots-simulation-285b211ce624" target="_blank" rel="noopener">How I Implemented Policy Blending for Shared Control in a Webots Simulation</a>
-            <span class="tag">Robotics · Shared autonomy</span>
-            <p>What I built, the 15 trials, and why knowing a driver's goal and helping them well turned out to be separate problems.</p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-10-23">23 Oct 2026</time>
-          <div>
-            <a href="https://medium.com/@t.e.kari369/why-current-field-robotics-need-intent-synchronization-1b0c3b833eef" target="_blank" rel="noopener">Why Current Field Robotics Need Intent Synchronization</a>
-            <span class="tag">HMIS · Field robotics</span>
-            <p>Current trends and gaps in field robotics, and the framework I'm proposing to bridge them.</p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-09-12">12 Sep 2026</time>
-          <div>
-            <a href="https://medium.com/@t.e.kari369/my-first-thoughts-on-intent-synchronization-1f9df291f2ba" target="_blank" rel="noopener">My First Thoughts On Intent Synchronization</a>
-            <span class="tag">HMIS · Human–machine interaction</span>
-            <p>Where the idea started: communication between people and machines is about more than words.</p>
-          </div>
-        </li>
-      </ol>
+      <div class="writing-cols">
+        <div>
+          <h3>Technical</h3>
+          <ol class="writing-list" reversed>
+            <li>
+              <time datetime="2026-11-14">14 Nov 2026</time>
+              <div>
+                <a href="https://medium.com/@t.e.kari369/how-i-replicated-subt-style-supervised-underground-exploration-49b94ae9c322" target="_blank" rel="noopener">How I Replicated SubT-Style Supervised Underground Exploration</a>
+                <span class="tag">Robotics · Field autonomy</span>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-11-01">1 Nov 2026</time>
+              <div>
+                <a href="https://medium.com/@t.e.kari369/how-i-implemented-policy-blending-for-shared-control-in-a-webots-simulation-285b211ce624" target="_blank" rel="noopener">How I Implemented Policy Blending for Shared Control in a Webots Simulation</a>
+                <span class="tag">Robotics · Shared autonomy</span>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-10-23">23 Oct 2026</time>
+              <div>
+                <a href="https://medium.com/@t.e.kari369/why-current-field-robotics-need-intent-synchronization-1b0c3b833eef" target="_blank" rel="noopener">Why Current Field Robotics Need Intent Synchronization</a>
+                <span class="tag">HMIS · Field robotics</span>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-09-12">12 Sep 2026</time>
+              <div>
+                <a href="https://medium.com/@t.e.kari369/my-first-thoughts-on-intent-synchronization-1f9df291f2ba" target="_blank" rel="noopener">My First Thoughts On Intent Synchronization</a>
+                <span class="tag">HMIS · Human–machine interaction</span>
+              </div>
+            </li>
+          </ol>
+          <p class="links" style="margin-top:18px"><a href="https://medium.com/@t.e.kari369" target="_blank" rel="noopener">Follow on Medium</a></p>
+        </div>
+        <div>
+          <h3>Personal</h3>
+          <ol class="writing-list personal">
+            <li>
+              <time datetime="2026-12-02">2 Dec 2026</time>
+              <div>
+                <a href="https://tekari.substack.com/p/november-and-what-it-taught-me" target="_blank" rel="noopener">November, and what it taught me ✨</a>
+                <span class="tag">Newsletter</span>
+                <p>How TKS has changed me, and the thoughts that came with it.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="links" style="margin-top:18px"><a href="https://substack.com/@tekari" target="_blank" rel="noopener">Follow on Substack</a></p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="contact" id="connect" aria-labelledby="connect-title">
+<section class="contact" id="connect" aria-labelledby="connect-title">
     <div class="inner">
       <div class="body">
         <p class="eyebrow">Let's connect</p>
@@ -476,6 +663,7 @@ footer .inner { padding-block: 22px; font-size: 14px; display: flex; justify-con
         <li><span class="eyebrow">X</span><a href="https://x.com/E_Kari369" target="_blank" rel="noopener">@E_Kari369</a></li>
         <li><span class="eyebrow">LinkedIn</span><a href="https://www.linkedin.com/in/karinateebimo" target="_blank" rel="noopener">linkedin.com/in/karinateebimo</a></li>
         <li><span class="eyebrow">Medium</span><a href="https://medium.com/@t.e.kari369" target="_blank" rel="noopener">medium.com/@t.e.kari369</a></li>
+        <li><span class="eyebrow">Substack</span><a href="https://substack.com/@tekari" target="_blank" rel="noopener">substack.com/@tekari</a></li>
         <li><span class="eyebrow">GitHub</span><a href="https://github.com/Kari369" target="_blank" rel="noopener">github.com/Kari369</a></li>
       </ul>
     </div>
@@ -528,6 +716,30 @@ footer .inner { padding-block: 22px; font-size: 14px; display: flex; justify-con
   track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+</script>
+<span class="sig" aria-hidden="true">Kari</span>
+<script>
+// Hidden feature: after a long scroll, the cursor signs itself "Kari" for a while.
+(function () {
+  var sig = document.querySelector('.sig');
+  if (!sig || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var x = null, y = 0, last = window.scrollY, travelled = 0, active = false;
+  function place() { sig.style.transform = 'translate(' + (x - 6) + 'px,' + (y - 18) + 'px) rotate(-8deg)'; }
+  window.addEventListener('mousemove', function (e) { x = e.clientX; y = e.clientY; if (active) place(); }, { passive: true });
+  window.addEventListener('scroll', function () {
+    travelled += Math.abs(window.scrollY - last);
+    last = window.scrollY;
+    if (active || x === null || travelled < window.innerHeight * 5) return;
+    active = true; travelled = 0; place();
+    sig.classList.add('on');
+    document.documentElement.classList.add('signing');
+    setTimeout(function () {
+      sig.classList.remove('on');
+      document.documentElement.classList.remove('signing');
+      active = false; travelled = 0;
+    }, 9000);
+  }, { passive: true });
 })();
 </script>
 </body>
